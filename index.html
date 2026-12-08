@@ -863,8 +863,10 @@
   // ── 訂餐截止時間控制（每日 09:50 後關閉訂餐）──
   const ORDER_CUTOFF_HOUR = 9;
   const ORDER_CUTOFF_MIN = 50;
+  const ORDER_CUTOFF_ENABLED = false;
 
   function isOrderClosed() {
+    if (!ORDER_CUTOFF_ENABLED) return false;
     const now = new Date();
     const cutoff = new Date(now);
     cutoff.setHours(ORDER_CUTOFF_HOUR, ORDER_CUTOFF_MIN, 0, 0);
@@ -876,6 +878,7 @@
   function refreshOrderClock() {
     const now = new Date();
     const closed = isOrderClosed();
+    document.querySelectorAll('.order-time-notice').forEach(el => el.classList.toggle('hidden', !ORDER_CUTOFF_ENABLED));
     document.querySelectorAll('.clock-now').forEach(clockEl => {
       clockEl.textContent = `⏰ 現在時間 ${pad2(now.getHours())}:${pad2(now.getMinutes())}:${pad2(now.getSeconds())}`;
     });
