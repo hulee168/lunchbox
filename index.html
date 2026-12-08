@@ -133,7 +133,30 @@
     @keyframes xmas-twinkle { 0%,100% { opacity: 1; } 50% { opacity: .45; } }
     .xmas-logo-wrap { position: relative; display: inline-block; }
     .xmas-hat { position: absolute; top: -14px; left: -10px; font-size: 22px; transform: rotate(-20deg); pointer-events: none; }
-    .xmas-tree { display: block; margin: 0 auto 1rem; height: 150px; width: auto; filter: drop-shadow(0 8px 14px rgba(21,128,61,.25)); }
+    .xmas-scene { display: flex; align-items: flex-end; justify-content: center; gap: .75rem; margin-bottom: 1rem; }
+    .xmas-angel { position: relative; align-self: flex-start; display: flex; align-items: center; animation: xmas-float 3s ease-in-out infinite; }
+    .xmas-angel .angel { font-size: 46px; line-height: 1; }
+    .xmas-angel .trumpet { font-size: 26px; margin-left: -10px; transform: rotate(-15deg); }
+    .xmas-angel .note { position: absolute; right: -6px; top: 4px; color: #ca8a04; font-weight: 700; font-size: 16px; opacity: 0; animation: xmas-note 2.4s ease-out infinite; }
+    .xmas-angel .n2 { animation-delay: .8s; font-size: 18px; }
+    .xmas-angel .n3 { animation-delay: 1.6s; }
+    @keyframes xmas-note { 0% { opacity: 0; transform: translate(0,0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(26px,-30px); } }
+    @keyframes xmas-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    .xmas-magi { display: flex; align-items: flex-end; gap: .2rem; }
+    .xmas-magi .mage { display: flex; flex-direction: column; align-items: flex-start; animation: xmas-walk 2.2s ease-in-out infinite; }
+    .xmas-magi .mage:nth-child(2) { animation-delay: .35s; }
+    .xmas-magi .mage:nth-child(3) { animation-delay: .7s; }
+    .xmas-magi .king { font-size: 40px; line-height: 1; }
+    .xmas-magi .gift { font-size: 20px; line-height: 1; margin-bottom: -4px; }
+    @keyframes xmas-walk { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    @media (max-width: 480px) {
+      .xmas-scene { gap: .35rem; }
+      .xmas-angel .angel { font-size: 32px; }
+      .xmas-angel .trumpet { font-size: 18px; }
+      .xmas-magi .king { font-size: 27px; }
+      .xmas-magi .gift { font-size: 14px; }
+    }
+    .xmas-tree { display: block; margin: 0; height: 150px; width: auto; filter: drop-shadow(0 8px 14px rgba(21,128,61,.25)); }
     .xmas-tree .bulb { animation: xmas-twinkle 1.6s ease-in-out infinite; }
     .xmas-tree .bulb:nth-child(2n) { animation-delay: .4s; }
     .xmas-tree .bulb:nth-child(3n) { animation-delay: .8s; }
@@ -150,7 +173,8 @@
     @keyframes xmas-sway { from { transform: translateX(-12px); } to { transform: translateX(12px); } }
     @media (prefers-reduced-motion: reduce) {
       #xmas-layer { display: none; }
-      body.xmas header::after { animation: none; }
+      body.xmas header::after, .xmas-angel, .xmas-magi .mage, .xmas-tree .bulb, .xmas-tree .star { animation: none; }
+      .xmas-angel .note { display: none; }
     }
   </style>
   <!-- XMAS END -->
@@ -1241,6 +1265,11 @@
       const banner = document.createElement('div');
       banner.id = 'xmas-banner';
       banner.innerHTML = `
+        <div class="xmas-scene">
+        <div class="xmas-angel" role="img" aria-label="吹號角的天使">
+          <span class="angel">👼</span><span class="trumpet">🎺</span>
+          <span class="note n1">♪</span><span class="note n2">♫</span><span class="note n3">♪</span>
+        </div>
         <svg class="xmas-tree" viewBox="0 0 160 160" role="img" aria-label="聖誕樹">
           <rect x="70" y="128" width="20" height="18" rx="2" fill="#92400e"/>
           <polygon points="80,22 46,66 114,66" fill="#16a34a"/>
@@ -1263,7 +1292,13 @@
           <rect x="33" y="134" width="4" height="18" fill="#fde68a"/>
           <rect x="112" y="138" width="24" height="14" rx="2" fill="#2563eb"/>
           <rect x="122" y="138" width="4" height="14" fill="#fde68a"/>
-        </svg>`;
+        </svg>
+        <div class="xmas-magi" role="img" aria-label="東方三博士獻上黃金、乳香、沒藥">
+          <div class="mage"><span class="gift">🪙</span><span class="king">🫅🏻</span></div>
+          <div class="mage"><span class="gift">🏺</span><span class="king">🫅🏽</span></div>
+          <div class="mage"><span class="gift">🫙</span><span class="king">🫅🏿</span></div>
+        </div>
+        </div>`;
       heading.before(banner);
     }
 
