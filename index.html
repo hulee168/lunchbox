@@ -1356,7 +1356,7 @@
 
     const orderMain = document.querySelector('#view-order main');
     if (orderMain) {
-      orderMain.prepend(make('div', 'xmas-order-title', '<b>🎄 給力盒子・聖誕限定線上點餐 🎄</b><i>✨ MERRY CHRISTMAS ✨</i>'));
+      orderMain.prepend(make('div', 'xmas-order-title', '<b>🎄 給力盒子・線上點餐 🎄</b><i>✨ MERRY CHRISTMAS ✨</i>'));
       const decos = ['🎅', '🎀', '🔔', '🎁', '⛄'];
       orderMain.querySelectorAll(':scope > div.bg-white').forEach((sec, i) => {
         sec.dataset.xmasDeco = decos[i % decos.length];
