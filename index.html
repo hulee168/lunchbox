@@ -133,6 +133,16 @@
     .xmas-corner { position: fixed; top: 72px; width: 190px; height: 120px; z-index: 35; pointer-events: none; }
     .xmas-corner.left { left: 0; }
     .xmas-corner.right { right: 0; transform: scaleX(-1); }
+    .xmas-snow { position: fixed; inset: 0; z-index: 30; pointer-events: none; overflow: hidden; }
+    .xmas-flake {
+      position: absolute; top: -2rem; color: #fff; user-select: none;
+      text-shadow: 0 0 3px rgba(100,116,139,.7), 0 0 1px rgba(100,116,139,.9);
+      animation-name: xmas-fall, xmas-sway; animation-timing-function: linear, ease-in-out;
+      animation-iteration-count: infinite, infinite; animation-direction: normal, alternate;
+    }
+    @keyframes xmas-fall { to { top: 105vh; } }
+    @keyframes xmas-sway { from { transform: translateX(-14px); } to { transform: translateX(14px); } }
+    @media (prefers-reduced-motion: reduce) { .xmas-snow { display: none; } }
     @media (max-width: 1180px) { .xmas-corner { display: none; } }
 
     /* Header */
@@ -1334,6 +1344,24 @@
     const heading = document.querySelector('#view-home .relative.text-center');
     if (heading) heading.before(make('div', 'xmas-home-title',
       '<span class="side">🎅</span><span class="ribbon"><b>給力盒子・線上點餐</b><i>MERRY CHRISTMAS</i></span><span class="side">🦌</span>'));
+
+    const homeView = document.getElementById('view-home');
+    if (homeView) {
+      const snow = make('div', 'xmas-snow');
+      for (let i = 0; i < 40; i++) {
+        const flake = document.createElement('span');
+        flake.className = 'xmas-flake';
+        flake.textContent = (Math.random() < 0.5 ? '❄' : '❅') + '︎';
+        flake.style.left = (Math.random() * 100) + 'vw';
+        flake.style.fontSize = (10 + Math.random() * 16) + 'px';
+        flake.style.opacity = (0.6 + Math.random() * 0.4).toFixed(2);
+        const fall = 9 + Math.random() * 10;
+        flake.style.animationDuration = `${fall.toFixed(1)}s, ${(2 + Math.random() * 3).toFixed(1)}s`;
+        flake.style.animationDelay = `${(-Math.random() * fall).toFixed(1)}s, 0s`;
+        snow.appendChild(flake);
+      }
+      homeView.appendChild(snow);
+    }
 
     const menuImg = document.querySelector('#view-home .hero-image img');
     if (menuImg) {
