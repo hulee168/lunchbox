@@ -133,13 +133,13 @@
     @keyframes xmas-twinkle { 0%,100% { opacity: 1; } 50% { opacity: .45; } }
     .xmas-logo-wrap { position: relative; display: inline-block; }
     .xmas-hat { position: absolute; top: -14px; left: -10px; font-size: 22px; transform: rotate(-20deg); pointer-events: none; }
-    .xmas-banner {
-      display: inline-flex; align-items: center; gap: .5rem; margin-bottom: 1rem;
-      padding: .6rem 1.4rem; border-radius: 9999px; color: #fff; font-weight: 700; font-size: 1.05rem;
-      background: linear-gradient(135deg, #dc2626, #b91c1c 50%, #15803d);
-      box-shadow: 0 6px 20px rgba(185,28,28,.25);
-    }
-    @media (max-width: 480px) { .xmas-banner { font-size: .82rem; padding: .5rem .9rem; gap: .3rem; } }
+    .xmas-tree { display: block; margin: 0 auto 1rem; height: 150px; width: auto; filter: drop-shadow(0 8px 14px rgba(21,128,61,.25)); }
+    .xmas-tree .bulb { animation: xmas-twinkle 1.6s ease-in-out infinite; }
+    .xmas-tree .bulb:nth-child(2n) { animation-delay: .4s; }
+    .xmas-tree .bulb:nth-child(3n) { animation-delay: .8s; }
+    .xmas-tree .star { transform-origin: 80px 20px; animation: xmas-star 2.4s ease-in-out infinite; }
+    @keyframes xmas-star { 0%,100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+    @media (max-width: 480px) { .xmas-tree { height: 115px; } }
     #xmas-layer { position: fixed; inset: 0; pointer-events: none; z-index: 30; overflow: hidden; }
     .xmas-flake {
       position: absolute; top: -2rem; color: #bfdbfe; text-shadow: 0 0 4px rgba(147,197,253,.8); user-select: none;
@@ -1240,8 +1240,30 @@
     if (heading) {
       const banner = document.createElement('div');
       banner.id = 'xmas-banner';
-      banner.className = 'text-center';
-      banner.innerHTML = '<span class="xmas-banner">🎄 聖誕快樂，願你平安喜樂，好好吃飯 🎁</span>';
+      banner.innerHTML = `
+        <svg class="xmas-tree" viewBox="0 0 160 160" role="img" aria-label="聖誕樹">
+          <rect x="70" y="128" width="20" height="18" rx="2" fill="#92400e"/>
+          <polygon points="80,22 46,66 114,66" fill="#16a34a"/>
+          <polygon points="80,44 34,98 126,98" fill="#15803d"/>
+          <polygon points="80,70 22,132 138,132" fill="#166534"/>
+          <path d="M56 60 Q80 72 104 58 M44 92 Q80 106 116 90 M32 126 Q80 140 128 124" stroke="#facc15" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <g>
+            <circle class="bulb" cx="68" cy="52" r="4" fill="#ef4444"/>
+            <circle class="bulb" cx="92" cy="56" r="4" fill="#3b82f6"/>
+            <circle class="bulb" cx="58" cy="84" r="4.5" fill="#facc15"/>
+            <circle class="bulb" cx="84" cy="90" r="4.5" fill="#ef4444"/>
+            <circle class="bulb" cx="106" cy="82" r="4.5" fill="#f472b6"/>
+            <circle class="bulb" cx="46" cy="118" r="5" fill="#3b82f6"/>
+            <circle class="bulb" cx="72" cy="122" r="5" fill="#facc15"/>
+            <circle class="bulb" cx="98" cy="124" r="5" fill="#ef4444"/>
+            <circle class="bulb" cx="120" cy="114" r="5" fill="#a855f7"/>
+          </g>
+          <polygon class="star" points="80,4 84.7,15.5 97,16 87.5,23.8 90.6,36 80,29.2 69.4,36 72.5,23.8 63,16 75.3,15.5" fill="#fbbf24" stroke="#f59e0b" stroke-width="1"/>
+          <rect x="24" y="134" width="22" height="18" rx="2" fill="#dc2626"/>
+          <rect x="33" y="134" width="4" height="18" fill="#fde68a"/>
+          <rect x="112" y="138" width="24" height="14" rx="2" fill="#2563eb"/>
+          <rect x="122" y="138" width="4" height="14" fill="#fde68a"/>
+        </svg>`;
       heading.before(banner);
     }
 
