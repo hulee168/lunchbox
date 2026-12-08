@@ -118,6 +118,42 @@
     .tag-qty { color: #4f46e5; font-weight: 700; margin-left: 1px; }
     .tag-special { color: #6366f1; font-size: 0.72rem; opacity: 0.9; }
   </style>
+  <!-- XMAS START：12 月聖誕裝飾，只在 body.xmas 時生效；整段刪除即可移除 -->
+  <style>
+    body.xmas { background: linear-gradient(160deg, #fff8f0 0%, #fdf2f2 45%, #f0f9f2 100%); }
+    body.xmas header::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 10px; pointer-events: none;
+      background:
+        radial-gradient(circle, #ef4444 3px, transparent 4px) 0 0 / 56px 10px repeat-x,
+        radial-gradient(circle, #facc15 3px, transparent 4px) 14px 0 / 56px 10px repeat-x,
+        radial-gradient(circle, #22c55e 3px, transparent 4px) 28px 0 / 56px 10px repeat-x,
+        radial-gradient(circle, #3b82f6 3px, transparent 4px) 42px 0 / 56px 10px repeat-x;
+      animation: xmas-twinkle 1.8s ease-in-out infinite;
+    }
+    @keyframes xmas-twinkle { 0%,100% { opacity: 1; } 50% { opacity: .45; } }
+    .xmas-logo-wrap { position: relative; display: inline-block; }
+    .xmas-hat { position: absolute; top: -14px; left: -10px; font-size: 22px; transform: rotate(-20deg); pointer-events: none; }
+    .xmas-banner {
+      display: inline-flex; align-items: center; gap: .5rem; margin-bottom: 1rem;
+      padding: .6rem 1.4rem; border-radius: 9999px; color: #fff; font-weight: 700; font-size: 1.05rem;
+      background: linear-gradient(135deg, #dc2626, #b91c1c 50%, #15803d);
+      box-shadow: 0 6px 20px rgba(185,28,28,.25);
+    }
+    @media (max-width: 480px) { .xmas-banner { font-size: .82rem; padding: .5rem .9rem; gap: .3rem; } }
+    #xmas-layer { position: fixed; inset: 0; pointer-events: none; z-index: 30; overflow: hidden; }
+    .xmas-flake {
+      position: absolute; top: -2rem; color: #bfdbfe; text-shadow: 0 0 4px rgba(147,197,253,.8); user-select: none;
+      animation-name: xmas-fall, xmas-sway; animation-timing-function: linear, ease-in-out;
+      animation-iteration-count: infinite, infinite; animation-direction: normal, alternate;
+    }
+    @keyframes xmas-fall { to { top: 105vh; } }
+    @keyframes xmas-sway { from { transform: translateX(-12px); } to { transform: translateX(12px); } }
+    @media (prefers-reduced-motion: reduce) {
+      #xmas-layer { display: none; }
+      body.xmas header::after { animation: none; }
+    }
+  </style>
+  <!-- XMAS END -->
 </head>
 <body>
 
@@ -1177,6 +1213,56 @@
       document.getElementById('custom-req-dropdown').classList.add('hidden');
     }
   });
+
+  // XMAS START：12 月聖誕裝飾，其他月份自動隱藏；整段刪除即可移除
+  function applyXmas(now = new Date()) {
+    const on = now.getMonth() === 11;
+    document.body.classList.toggle('xmas', on);
+    ['xmas-layer', 'xmas-banner', 'xmas-hat'].forEach(id => document.getElementById(id)?.remove());
+    if (!on) return;
+
+    const logo = document.querySelector('header img');
+    if (logo) {
+      if (!logo.parentElement.classList.contains('xmas-logo-wrap')) {
+        const wrap = document.createElement('span');
+        wrap.className = 'xmas-logo-wrap';
+        logo.replaceWith(wrap);
+        wrap.appendChild(logo);
+      }
+      const hat = document.createElement('span');
+      hat.id = 'xmas-hat';
+      hat.className = 'xmas-hat';
+      hat.textContent = '🎅';
+      logo.parentElement.appendChild(hat);
+    }
+
+    const heading = document.querySelector('#view-home .relative.text-center');
+    if (heading) {
+      const banner = document.createElement('div');
+      banner.id = 'xmas-banner';
+      banner.className = 'text-center';
+      banner.innerHTML = '<span class="xmas-banner">🎄 聖誕快樂，願你平安喜樂，好好吃飯 🎁</span>';
+      heading.before(banner);
+    }
+
+    const layer = document.createElement('div');
+    layer.id = 'xmas-layer';
+    for (let i = 0; i < 30; i++) {
+      const flake = document.createElement('span');
+      flake.className = 'xmas-flake';
+      flake.textContent = Math.random() < 0.5 ? '❄' : '❅';
+      flake.style.left = (Math.random() * 100) + 'vw';
+      flake.style.fontSize = (10 + Math.random() * 14) + 'px';
+      flake.style.opacity = (0.5 + Math.random() * 0.5).toFixed(2);
+      const fall = 8 + Math.random() * 10;
+      flake.style.animationDuration = `${fall}s, ${2 + Math.random() * 3}s`;
+      flake.style.animationDelay = `${-Math.random() * fall}s, 0s`;
+      layer.appendChild(flake);
+    }
+    document.body.appendChild(layer);
+  }
+  applyXmas();
+  // XMAS END
 
 </script>
 
