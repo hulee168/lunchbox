@@ -118,63 +118,110 @@
     .tag-qty { color: #4f46e5; font-weight: 700; margin-left: 1px; }
     .tag-special { color: #6366f1; font-size: 0.72rem; opacity: 0.9; }
   </style>
-  <!-- XMAS START：12 月聖誕裝飾，只在 body.xmas 時生效；整段刪除即可移除 -->
+  <!-- XMAS START：12 月聖誕主題，只在 body.xmas 時生效；整段刪除即可移除 -->
   <style>
-    body.xmas { background: linear-gradient(160deg, #fff8f0 0%, #fdf2f2 45%, #f0f9f2 100%); }
-    body.xmas header::after {
-      content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 10px; pointer-events: none;
-      background:
-        radial-gradient(circle, #ef4444 3px, transparent 4px) 0 0 / 56px 10px repeat-x,
-        radial-gradient(circle, #facc15 3px, transparent 4px) 14px 0 / 56px 10px repeat-x,
-        radial-gradient(circle, #22c55e 3px, transparent 4px) 28px 0 / 56px 10px repeat-x,
-        radial-gradient(circle, #3b82f6 3px, transparent 4px) 42px 0 / 56px 10px repeat-x;
-      animation: xmas-twinkle 1.8s ease-in-out infinite;
+    body.xmas {
+      --x-red: #b91c1c; --x-red-dark: #7f1d1d; --x-green: #15803d; --x-green-dark: #14532d; --x-gold: #d4a017; --x-cream: #fbf6ec;
+      background-color: var(--x-cream);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg stroke='%23c9b8a0' stroke-width='1.4' stroke-linecap='round' opacity='.35' fill='none'%3E%3Cg transform='translate(40 40)'%3E%3Cpath d='M0-12V12M-10.4-6 10.4 6M-10.4 6 10.4-6M-3-9 0-12 3-9M-3 9 0 12 3 9'/%3E%3C/g%3E%3Cg transform='translate(120 115) scale(.7)'%3E%3Cpath d='M0-12V12M-10.4-6 10.4 6M-10.4 6 10.4-6M-3-9 0-12 3-9M-3 9 0 12 3 9'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
     }
-    @keyframes xmas-twinkle { 0%,100% { opacity: 1; } 50% { opacity: .45; } }
-    .xmas-logo-wrap { position: relative; display: inline-block; }
-    .xmas-hat { position: absolute; top: -14px; left: -10px; font-size: 22px; transform: rotate(-20deg); pointer-events: none; }
-    .xmas-scene { display: flex; align-items: flex-end; justify-content: center; gap: .75rem; margin-bottom: 1rem; }
-    .xmas-angel { position: relative; align-self: flex-start; display: flex; align-items: center; animation: xmas-float 3s ease-in-out infinite; }
-    .xmas-angel .angel { font-size: 46px; line-height: 1; }
-    .xmas-angel .trumpet { font-size: 26px; margin-left: -10px; transform: rotate(-15deg); }
-    .xmas-angel .note { position: absolute; right: -6px; top: 4px; color: #ca8a04; font-weight: 700; font-size: 16px; opacity: 0; animation: xmas-note 2.4s ease-out infinite; }
-    .xmas-angel .n2 { animation-delay: .8s; font-size: 18px; }
-    .xmas-angel .n3 { animation-delay: 1.6s; }
-    @keyframes xmas-note { 0% { opacity: 0; transform: translate(0,0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(26px,-30px); } }
-    @keyframes xmas-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-    .xmas-magi { display: flex; align-items: flex-end; gap: .2rem; }
-    .xmas-magi .mage { display: flex; flex-direction: column; align-items: flex-start; animation: xmas-walk 2.2s ease-in-out infinite; }
-    .xmas-magi .mage:nth-child(2) { animation-delay: .35s; }
-    .xmas-magi .mage:nth-child(3) { animation-delay: .7s; }
-    .xmas-magi .king { font-size: 40px; line-height: 1; }
-    .xmas-magi .gift { font-size: 20px; line-height: 1; margin-bottom: -4px; }
-    @keyframes xmas-walk { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    .xmas-snowcap::before, body.xmas .order-btn::before, body.xmas .stats-btn::before {
+      content: ""; position: absolute; left: 10px; right: 10px; top: -7px; height: 14px; pointer-events: none;
+      background: radial-gradient(circle at 9px 9px, #fff 8px, transparent 9px) 0 0 / 18px 14px repeat-x;
+      filter: drop-shadow(0 1px 1px rgba(0,0,0,.12));
+    }
+    .xmas-corner { position: fixed; top: 72px; width: 190px; height: 120px; z-index: 35; pointer-events: none; }
+    .xmas-corner.left { left: 0; }
+    .xmas-corner.right { right: 0; transform: scaleX(-1); }
+    @media (max-width: 1180px) { .xmas-corner { display: none; } }
+
+    /* Header */
+    .xmas-logo-wrap { position: relative; display: inline-flex; }
+    .xmas-hat { position: absolute; top: -13px; left: -9px; width: 30px; height: 26px; transform: rotate(-22deg); pointer-events: none; }
+    body.xmas #header-total { background: var(--x-red); color: #fff; padding: .3rem .8rem; border-radius: 9999px; box-shadow: 0 2px 8px rgba(185,28,28,.3); }
+    body.xmas #header-total::before { content: "🎁 "; }
+
+    /* 首頁 */
+    .xmas-home-title { text-align: center; margin-bottom: 1.25rem; }
+    .xmas-home-title .ribbon {
+      position: relative; display: inline-block; padding: .7rem 2.4rem .6rem; border-radius: 14px;
+      background: linear-gradient(180deg, #c81e1e, var(--x-red-dark)); border: 2px solid var(--x-gold);
+      box-shadow: 0 8px 22px rgba(127,29,29,.3), inset 0 0 0 4px rgba(255,255,255,.08);
+    }
+    .xmas-home-title .ribbon b { display: block; color: #fff; font-size: clamp(1.1rem, 4.6vw, 1.7rem); letter-spacing: .06em; white-space: nowrap; }
+    .xmas-home-title .ribbon i { display: block; font-style: normal; font-family: 'Cinzel', serif; color: #fcd34d; font-size: .95rem; letter-spacing: .25em; margin-top: .15rem; }
+    .xmas-home-title .side { font-size: 2.4rem; vertical-align: middle; margin: 0 .6rem; }
+    @media (max-width: 640px) { .xmas-home-title .side { display: none; } }
+    body.xmas #view-home h2 { display: none; }
+    body.xmas #view-home .relative.text-center { padding-top: 2.2rem; margin-bottom: 1.5rem; }
+    body.xmas .hero-image {
+      position: relative; overflow: visible; padding: 46px 16px 16px; border-radius: 22px;
+      background: linear-gradient(180deg, #a51d1d, var(--x-red-dark)); border: 3px solid var(--x-gold);
+    }
+    body.xmas .hero-image img { border-radius: 12px; }
+    .xmas-frame-garland { position: absolute; left: 10px; right: 10px; top: 4px; height: 46px; background-repeat: repeat-x; background-size: auto 46px; pointer-events: none; }
+    .xmas-frame-deco { position: absolute; bottom: -22px; font-size: 46px; pointer-events: none; filter: drop-shadow(0 3px 4px rgba(0,0,0,.25)); }
+    .xmas-frame-deco.santa { left: -18px; }
+    .xmas-frame-deco.deer { right: -18px; }
+    body.xmas .order-btn, body.xmas .stats-btn { position: relative; border-radius: 18px; }
+    body.xmas .order-btn { background: linear-gradient(180deg, #dc2626, #991b1b); box-shadow: 0 6px 20px rgba(185,28,28,.35); }
+    body.xmas .order-btn:hover { background: linear-gradient(180deg, #b91c1c, #7f1d1d); }
+    body.xmas .stats-btn { background: linear-gradient(180deg, #16a34a, var(--x-green-dark)); box-shadow: 0 6px 20px rgba(21,128,61,.35); }
+    body.xmas .stats-btn:hover { background: linear-gradient(180deg, var(--x-green), #052e16); }
+
+    /* 訂單頁 */
+    .xmas-order-title { text-align: center; margin: .5rem 0 1.5rem; }
+    .xmas-order-title b { display: block; color: var(--x-red-dark); font-size: clamp(1rem, 4vw, 1.6rem); letter-spacing: .05em; white-space: nowrap; }
+    .xmas-order-title i { display: block; font-style: normal; font-family: 'Cinzel', serif; color: #b7791f; letter-spacing: .25em; font-size: .9rem; margin-top: .2rem; }
+    body.xmas #view-order main > div.bg-white { position: relative; border: 2px solid #c0392b; box-shadow: 0 4px 16px rgba(127,29,29,.08); }
+    body.xmas #view-order main > div.bg-white[data-xmas-deco]::after {
+      content: attr(data-xmas-deco); position: absolute; top: -16px; right: 18px; font-size: 28px; pointer-events: none;
+    }
+    body.xmas #view-order h2 { color: var(--x-red-dark); }
+    body.xmas .space-y-3 > .menu-card + .menu-card { margin-top: 0; }
+    body.xmas .menu-card {
+      background: #fff; border: 0; border-bottom: 1px dashed #ecd5c0; border-radius: 0; padding: .55rem .25rem;
+    }
+    body.xmas .menu-card:hover { transform: none; box-shadow: none; border-color: #ecd5c0; background: #fffaf3; }
+    body.xmas .menu-card.selected { background: #fff1f0; border-color: #ecd5c0; }
+    body.xmas .menu-card .flex-1 { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding-right: .75rem; }
+    body.xmas .menu-card p { font-size: 1rem; }
+    body.xmas .price-tag {
+      background: var(--x-red); color: #fff; border: 0; border-radius: 0 6px 6px 0; padding: .15rem .6rem .15rem 1rem;
+      clip-path: polygon(9px 0, 100% 0, 100% 100%, 9px 100%, 0 50%); position: relative; white-space: nowrap;
+    }
+    body.xmas .price-tag::before { content: ""; position: absolute; left: 7px; top: 50%; width: 4px; height: 4px; margin-top: -2px; border-radius: 50%; background: #fff; }
+    body.xmas .menu-card span[style*="gradient"] { background: var(--x-green) !important; }
+    body.xmas .menu-card .qty-btn { width: 28px; height: 28px; border-radius: 6px; font-size: 16px; background: #f3f4f6; color: #374151; }
+    body.xmas .menu-card .qty-btn:last-child { background: #16a34a; color: #fff; }
+    body.xmas .menu-card .qty-btn:hover { background: var(--x-red); color: #fff; }
+    body.xmas .menu-card .qty-input { width: 36px; font-size: 16px; }
+    body.xmas .menu-card .bg-white.rounded-full { border: 0; padding: 0; background: transparent; }
+    body.xmas .rice-option label { background: #fffaf0; border-color: #ead7c0; color: #7c2d12; }
+    body.xmas .rice-option label:hover { border-color: var(--x-red); color: var(--x-red); }
+    body.xmas .rice-option input[type="checkbox"]:checked + label { background: var(--x-red); border-color: var(--x-red); color: #fff; }
+    body.xmas .sticky-bar { background: #fffaf0; border-top: 2px solid #e8c9b0; }
+    body.xmas .sticky-bar .text-orange-500 { color: var(--x-red); }
+    body.xmas .submit-btn { background: linear-gradient(180deg, #dc2626, #991b1b); box-shadow: 0 6px 20px rgba(185,28,28,.35); border-radius: 16px; }
+    body.xmas .submit-btn:hover { background: linear-gradient(180deg, #b91c1c, #7f1d1d); }
+
+    /* 統計頁、確認視窗 */
+    body.xmas #view-summary .bg-white.rounded-2xl { border: 2px solid #f0c9c9; }
+    body.xmas #view-summary .text-orange-500 { color: var(--x-red); }
+    body.xmas .tab-btn.active { background: var(--x-red); border-color: var(--x-red); }
+    body.xmas .personal-table thead tr { background: var(--x-red-dark); }
+    body.xmas .personal-table thead th.bg-slate-700 { background: #991b1b; }
+    body.xmas .personal-table thead th { color: #fde68a; }
+    body.xmas .dish-bar-bg { background: #fde2e2; }
+    body.xmas .dish-bar-fill { background: linear-gradient(90deg, #dc2626, var(--x-green)); }
+    body.xmas .modal-box { border-top: 6px solid var(--x-red); }
+
     @media (max-width: 480px) {
-      .xmas-scene { gap: .35rem; }
-      .xmas-angel .angel { font-size: 32px; }
-      .xmas-angel .trumpet { font-size: 18px; }
-      .xmas-magi .king { font-size: 27px; }
-      .xmas-magi .gift { font-size: 14px; }
-    }
-    .xmas-tree { display: block; margin: 0; height: 150px; width: auto; filter: drop-shadow(0 8px 14px rgba(21,128,61,.25)); }
-    .xmas-tree .bulb { animation: xmas-twinkle 1.6s ease-in-out infinite; }
-    .xmas-tree .bulb:nth-child(2n) { animation-delay: .4s; }
-    .xmas-tree .bulb:nth-child(3n) { animation-delay: .8s; }
-    .xmas-tree .star { transform-origin: 80px 20px; animation: xmas-star 2.4s ease-in-out infinite; }
-    @keyframes xmas-star { 0%,100% { transform: scale(1); } 50% { transform: scale(1.15); } }
-    @media (max-width: 480px) { .xmas-tree { height: 115px; } }
-    #xmas-layer { position: fixed; inset: 0; pointer-events: none; z-index: 30; overflow: hidden; }
-    .xmas-flake {
-      position: absolute; top: -2rem; color: #bfdbfe; text-shadow: 0 0 4px rgba(147,197,253,.8); user-select: none;
-      animation-name: xmas-fall, xmas-sway; animation-timing-function: linear, ease-in-out;
-      animation-iteration-count: infinite, infinite; animation-direction: normal, alternate;
-    }
-    @keyframes xmas-fall { to { top: 105vh; } }
-    @keyframes xmas-sway { from { transform: translateX(-12px); } to { transform: translateX(12px); } }
-    @media (prefers-reduced-motion: reduce) {
-      #xmas-layer { display: none; }
-      body.xmas header::after, .xmas-angel, .xmas-magi .mage, .xmas-tree .bulb, .xmas-tree .star { animation: none; }
-      .xmas-angel .note { display: none; }
+      .xmas-home-title .ribbon { padding: .55rem 1.1rem .5rem; }
+      .xmas-home-title .ribbon i { font-size: .72rem; letter-spacing: .18em; }
+      .xmas-frame-deco { font-size: 34px; bottom: -16px; }
+      body.xmas .hero-image { padding: 38px 10px 10px; }
+      .xmas-frame-garland { height: 38px; background-size: auto 38px; }
     }
   </style>
   <!-- XMAS END -->
@@ -1241,89 +1288,98 @@
     }
   });
 
-  // XMAS START：12 月聖誕裝飾，其他月份自動隱藏；整段刪除即可移除
+
+  // XMAS START：12 月聖誕主題，其他月份自動還原；整段刪除即可移除
+  function xmasGarlandSVG(w, h, from, ctrl, to, ornaments, seed) {
+    let s = seed;
+    const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+    const greens = ['#14532d', '#166534', '#15803d', '#1f7a3f', '#0f3d22'];
+    const pt = t => [
+      (1 - t) * (1 - t) * from[0] + 2 * (1 - t) * t * ctrl[0] + t * t * to[0],
+      (1 - t) * (1 - t) * from[1] + 2 * (1 - t) * t * ctrl[1] + t * t * to[1]
+    ];
+    let needles = '';
+    for (let i = 0; i <= 46; i++) {
+      const [x, y] = pt(i / 46);
+      for (let k = 0; k < 9; k++) {
+        const a = rnd() * Math.PI * 2, len = 6 + rnd() * 9;
+        needles += `<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${(x + Math.cos(a) * len).toFixed(1)}" y2="${(y + Math.sin(a) * len * .8).toFixed(1)}" stroke="${greens[Math.floor(rnd() * greens.length)]}"/>`;
+      }
+    }
+    const balls = ornaments.map(([t, r, c]) => {
+      const [x, y] = pt(t);
+      return `<line x1="${x.toFixed(1)}" y1="${(y - 2).toFixed(1)}" x2="${x.toFixed(1)}" y2="${(y + 4).toFixed(1)}" stroke="#a16207" stroke-width="1"/>` +
+        `<circle cx="${x.toFixed(1)}" cy="${(y + 4 + r).toFixed(1)}" r="${r}" fill="${c}"/>` +
+        `<circle cx="${(x - r / 3).toFixed(1)}" cy="${(y + 4 + r * .65).toFixed(1)}" r="${(r / 3.2).toFixed(1)}" fill="#fff" opacity=".6"/>`;
+    }).join('');
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><g stroke-width="2" stroke-linecap="round">${needles}</g>${balls}</svg>`;
+  }
+
   function applyXmas(now = new Date()) {
     const on = now.getMonth() === 11;
     document.body.classList.toggle('xmas', on);
-    ['xmas-layer', 'xmas-banner', 'xmas-hat'].forEach(id => document.getElementById(id)?.remove());
+    document.querySelectorAll('.xmas-el').forEach(el => el.remove());
+    document.querySelectorAll('.xmas-logo-wrap').forEach(wrap => wrap.replaceWith(...wrap.childNodes));
+    document.querySelectorAll('[data-xmas-deco]').forEach(el => { el.removeAttribute('data-xmas-deco'); el.classList.remove('xmas-snowcap'); });
+    document.querySelectorAll('[data-xmas-orig]').forEach(el => { el.textContent = el.dataset.xmasOrig; el.removeAttribute('data-xmas-orig'); });
     if (!on) return;
+
+    const make = (tag, cls, html) => {
+      const el = document.createElement(tag);
+      el.className = 'xmas-el ' + cls;
+      if (html) el.innerHTML = html;
+      return el;
+    };
+
+    const corner = xmasGarlandSVG(190, 120, [-4, 6], [40, 115], [186, 4], [[.25, 7, '#dc2626'], [.48, 6, '#d4a017'], [.68, 8, '#b91c1c'], [.86, 5, '#d4a017']], 7);
+    document.body.append(make('div', 'xmas-corner left', corner), make('div', 'xmas-corner right', corner));
 
     const logo = document.querySelector('header img');
     if (logo) {
-      if (!logo.parentElement.classList.contains('xmas-logo-wrap')) {
-        const wrap = document.createElement('span');
-        wrap.className = 'xmas-logo-wrap';
-        logo.replaceWith(wrap);
-        wrap.appendChild(logo);
-      }
-      const hat = document.createElement('span');
-      hat.id = 'xmas-hat';
-      hat.className = 'xmas-hat';
-      hat.textContent = '🎅';
-      logo.parentElement.appendChild(hat);
+      const wrap = document.createElement('span');
+      wrap.className = 'xmas-logo-wrap';
+      logo.replaceWith(wrap);
+      wrap.append(logo, make('span', 'xmas-hat', '<svg viewBox="0 0 30 26"><path d="M3 20 C6 8 14 2 24 4 C21 8 20 13 22 20 Z" fill="#dc2626"/><rect x="1" y="18" width="24" height="6" rx="3" fill="#fff"/><circle cx="25" cy="4" r="3.5" fill="#fff"/></svg>'));
     }
 
     const heading = document.querySelector('#view-home .relative.text-center');
-    if (heading) {
-      const banner = document.createElement('div');
-      banner.id = 'xmas-banner';
-      banner.innerHTML = `
-        <div class="xmas-scene">
-        <div class="xmas-angel" role="img" aria-label="吹號角的天使">
-          <span class="angel">👼</span><span class="trumpet">🎺</span>
-          <span class="note n1">♪</span><span class="note n2">♫</span><span class="note n3">♪</span>
-        </div>
-        <svg class="xmas-tree" viewBox="0 0 160 160" role="img" aria-label="聖誕樹">
-          <rect x="70" y="128" width="20" height="18" rx="2" fill="#92400e"/>
-          <polygon points="80,22 46,66 114,66" fill="#16a34a"/>
-          <polygon points="80,44 34,98 126,98" fill="#15803d"/>
-          <polygon points="80,70 22,132 138,132" fill="#166534"/>
-          <path d="M56 60 Q80 72 104 58 M44 92 Q80 106 116 90 M32 126 Q80 140 128 124" stroke="#facc15" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-          <g>
-            <circle class="bulb" cx="68" cy="52" r="4" fill="#ef4444"/>
-            <circle class="bulb" cx="92" cy="56" r="4" fill="#3b82f6"/>
-            <circle class="bulb" cx="58" cy="84" r="4.5" fill="#facc15"/>
-            <circle class="bulb" cx="84" cy="90" r="4.5" fill="#ef4444"/>
-            <circle class="bulb" cx="106" cy="82" r="4.5" fill="#f472b6"/>
-            <circle class="bulb" cx="46" cy="118" r="5" fill="#3b82f6"/>
-            <circle class="bulb" cx="72" cy="122" r="5" fill="#facc15"/>
-            <circle class="bulb" cx="98" cy="124" r="5" fill="#ef4444"/>
-            <circle class="bulb" cx="120" cy="114" r="5" fill="#a855f7"/>
-          </g>
-          <polygon class="star" points="80,4 84.7,15.5 97,16 87.5,23.8 90.6,36 80,29.2 69.4,36 72.5,23.8 63,16 75.3,15.5" fill="#fbbf24" stroke="#f59e0b" stroke-width="1"/>
-          <rect x="24" y="134" width="22" height="18" rx="2" fill="#dc2626"/>
-          <rect x="33" y="134" width="4" height="18" fill="#fde68a"/>
-          <rect x="112" y="138" width="24" height="14" rx="2" fill="#2563eb"/>
-          <rect x="122" y="138" width="4" height="14" fill="#fde68a"/>
-        </svg>
-        <div class="xmas-magi" role="img" aria-label="東方三博士獻上黃金、乳香、沒藥">
-          <div class="mage"><span class="gift">🪙</span><span class="king">🫅🏻</span></div>
-          <div class="mage"><span class="gift">🏺</span><span class="king">🫅🏽</span></div>
-          <div class="mage"><span class="gift">🫙</span><span class="king">🫅🏿</span></div>
-        </div>
-        </div>`;
-      heading.before(banner);
+    if (heading) heading.before(make('div', 'xmas-home-title',
+      '<span class="side">🎅</span><span class="ribbon"><b>聖誕暖心饗宴・線上點餐</b><i>MERRY CHRISTMAS</i></span><span class="side">🦌</span>'));
+
+    const hero = document.querySelector('#view-home .hero-image');
+    if (hero) {
+      const swag = xmasGarlandSVG(300, 56, [0, 10], [150, 58], [300, 10], [[0, 7, '#dc2626'], [.5, 7, '#d4a017'], [1, 7, '#dc2626']], 3);
+      const top = make('div', 'xmas-frame-garland');
+      top.style.backgroundImage = `url("data:image/svg+xml,${encodeURIComponent(swag)}")`;
+      hero.append(top, make('span', 'xmas-frame-deco santa', '🎅'), make('span', 'xmas-frame-deco deer', '🦌'));
     }
 
-    const layer = document.createElement('div');
-    layer.id = 'xmas-layer';
-    for (let i = 0; i < 30; i++) {
-      const flake = document.createElement('span');
-      flake.className = 'xmas-flake';
-      flake.textContent = Math.random() < 0.5 ? '❄' : '❅';
-      flake.style.left = (Math.random() * 100) + 'vw';
-      flake.style.fontSize = (10 + Math.random() * 14) + 'px';
-      flake.style.opacity = (0.5 + Math.random() * 0.5).toFixed(2);
-      const fall = 8 + Math.random() * 10;
-      flake.style.animationDuration = `${fall}s, ${2 + Math.random() * 3}s`;
-      flake.style.animationDelay = `${-Math.random() * fall}s, 0s`;
-      layer.appendChild(flake);
+    const orderMain = document.querySelector('#view-order main');
+    if (orderMain) {
+      orderMain.prepend(make('div', 'xmas-order-title', '<b>🎄 給力盒子・聖誕限定線上點餐 🎄</b><i>✨ MERRY CHRISTMAS ✨</i>'));
+      const decos = ['🎅', '🎀', '🔔', '🎁', '⛄'];
+      orderMain.querySelectorAll(':scope > div.bg-white').forEach((sec, i) => {
+        sec.dataset.xmasDeco = decos[i % decos.length];
+        sec.classList.add('xmas-snowcap');
+      });
     }
-    document.body.appendChild(layer);
+
+    const submitLabel = document.querySelector('#btn-submit-order span');
+    if (submitLabel) {
+      submitLabel.dataset.xmasOrig = submitLabel.textContent;
+      submitLabel.textContent = '🎁 聖誕暖心點餐';
+    }
+
+    document.querySelectorAll('.menu-card[data-name$="(單點)"]').forEach(card => {
+      const p = card.querySelector('p');
+      if (!p || !/^[\u4e00-\u9fff]/.test(p.textContent.trim())) return;
+      const box = document.querySelector(`.menu-card[data-name="${card.dataset.name.replace('(單點)', '')}"] p`);
+      const emoji = box && box.textContent.trim().split(/\s+/)[0];
+      if (emoji && !/^[\u4e00-\u9fff]/.test(emoji)) p.prepend(make('span', 'xmas-emoji', emoji + ' '));
+    });
   }
   applyXmas();
   // XMAS END
-
 </script>
 
 </body>
