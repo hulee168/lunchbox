@@ -896,14 +896,21 @@
   }
 
   // ── 訂單頁邏輯 ──
-  function collectItems() {
-    const picked = Array.from(document.querySelectorAll('.menu-card'))
+  function pickedCards() {
+    return Array.from(document.querySelectorAll('.menu-card'))
       .map(card => ({ card, qty: parseInt(card.querySelector('.qty-input').value) || 0 }))
       .filter(({ qty }) => qty > 0);
-    const boxQty = picked
+  }
+
+  function countBoxes() {
+    return pickedCards()
       .filter(({ card }) => !card.dataset.name.endsWith('(單點)') && !card.classList.contains('category-soup'))
       .reduce((sum, { qty }) => sum + qty, 0);
-    return picked.map(({ card, qty }) => {
+  }
+
+  function collectItems() {
+    const boxQty = countBoxes();
+    return pickedCards().map(({ card, qty }) => {
       const price = parseInt(card.dataset.price);
       // 每份餐盒可折抵一碗湯
       const discount = (parseInt(card.dataset.comboDiscount) || 0) * Math.min(qty, boxQty);
@@ -958,8 +965,8 @@
     const total = items.reduce((sum, item) => sum + item.subtotal, 0);
     if (items.length === 0) { alert('請至少選擇一道餐點！'); return; }
 
-    // 只有選了「選擇餐盒」（非單點）品項才需要飯量；純單點主菜不需要
-    const needsRice = items.some(item => !item.name.endsWith('(單點)'));
+    // 只有選了餐盒才需要飯量；單點主菜和湯品不需要
+    const needsRice = countBoxes() > 0;
     const riceChecked = Array.from(document.querySelectorAll('input[name="rice"]:checked'));
     if (needsRice && riceChecked.length === 0) { alert('請選擇飯量！'); return; }
     const riceValue = riceChecked.map(r => r.value).join('、');
