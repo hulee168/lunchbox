@@ -160,7 +160,7 @@
     </div>
 
     <div class="rounded-2xl overflow-hidden hero-image mb-10 border border-orange-100">
-      <img src="getpower.jpg?v=20260701" alt="給力盒子菜單" class="w-full object-contain bg-white">
+      <img src="getpower-2027.jpg" alt="給力盒子菜單" class="w-full object-contain bg-white">
     </div>
 
     <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -896,12 +896,25 @@
   }
 
   // ── 訂單頁邏輯 ──
+  function collectItems() {
+    const picked = Array.from(document.querySelectorAll('.menu-card'))
+      .map(card => ({ card, qty: parseInt(card.querySelector('.qty-input').value) || 0 }))
+      .filter(({ qty }) => qty > 0);
+    const boxQty = picked
+      .filter(({ card }) => !card.dataset.name.endsWith('(單點)') && !card.classList.contains('category-soup'))
+      .reduce((sum, { qty }) => sum + qty, 0);
+    return picked.map(({ card, qty }) => {
+      const price = parseInt(card.dataset.price);
+      // 每份餐盒可折抵一碗湯
+      const discount = (parseInt(card.dataset.comboDiscount) || 0) * Math.min(qty, boxQty);
+      return { name: card.dataset.name, qty, price, subtotal: qty * price - discount };
+    });
+  }
+
   function updateTotal() {
-    let total = 0;
+    const total = collectItems().reduce((sum, item) => sum + item.subtotal, 0);
     document.querySelectorAll('.menu-card').forEach(card => {
-      const qty = parseInt(card.querySelector('.qty-input').value) || 0;
-      total += qty * parseInt(card.dataset.price);
-      card.classList.toggle('selected', qty > 0);
+      card.classList.toggle('selected', (parseInt(card.querySelector('.qty-input').value) || 0) > 0);
     });
     document.getElementById('total-price').textContent = total;
     document.getElementById('header-total').textContent = `已選：$${total}`;
@@ -941,16 +954,8 @@
     nameEl.classList.remove('ring-2','ring-red-400');
     localStorage.setItem('lunchbox_orderer_name', name); // 記住姓名，下次自動帶入
 
-    const items = [];
-    let total = 0;
-    document.querySelectorAll('.menu-card').forEach(card => {
-      const qty = parseInt(card.querySelector('.qty-input').value) || 0;
-      if (qty > 0) {
-        const price = parseInt(card.dataset.price);
-        items.push({ name: card.dataset.name, qty, price, subtotal: qty * price });
-        total += qty * price;
-      }
-    });
+    const items = collectItems();
+    const total = items.reduce((sum, item) => sum + item.subtotal, 0);
     if (items.length === 0) { alert('請至少選擇一道餐點！'); return; }
 
     // 只有選了「選擇餐盒」（非單點）品項才需要飯量；純單點主菜不需要
@@ -1180,6 +1185,58 @@
       document.getElementById('custom-req-dropdown').classList.add('hidden');
     }
   });
+
+  // ── 2027 菜單：2027/1/1 起自動切換品項與價格 ──
+  const MENU_2027_START = new Date(2027, 0, 1);
+  // 舊品名: [新品名, 餐盒價, 單點價, emoji]
+  const MENU_2027 = {
+    '樹子汁蒸鱸魚':   ['樹子汁蒸鱸魚', 150, 90, '🐟'],
+    '大厚切烤鮭魚':   ['大厚切烤鮭魚', 250, 190, '🍣'],
+    '椒鹽水煮雞胸':   ['椒鹽水煮雞胸', 125, 65, '🍗'],
+    '泰式打拋雞胸':   ['泰式打拋雞胸', 135, 75, '🌶️'],
+    '南加州烤雞腿':   ['南加州烤雞腿', 145, 85, '🍗'],
+    '南加州火烤雞胸': ['南加州烤雞胸', 135, 75, '🔥'],
+    '蒜泥醬豬肉片':   ['蒜泥醬豬腿肉片', 140, 80, '🧄'],
+    '十三香滷牛腱':   ['十三香滷牛腱', 180, 120, '🥩'],
+    '爐烤鮮時蔬':     ['和風蔬菜豆腐', 130, 70, '🥗']
+  };
+  let menu2027Applied = false;
+
+  function applyMenu2027(now = new Date()) {
+    if (menu2027Applied || now < MENU_2027_START) return;
+    menu2027Applied = true;
+
+    const setCard = (card, name, price, label) => {
+      card.dataset.name = name;
+      card.dataset.price = price;
+      card.querySelector('p').textContent = label;
+      card.querySelector('.price-tag').textContent = `$${price}`;
+    };
+
+    document.querySelectorAll('.menu-card').forEach(card => {
+      if (card.classList.contains('category-soup')) {
+        setCard(card, '菇菇雞胸湯', 65, '🍄 菇菇雞胸湯（搭餐盒折 $10）');
+        card.dataset.comboDiscount = 10;
+        return;
+      }
+      const single = card.dataset.name.endsWith('(單點)');
+      const item = MENU_2027[card.dataset.name.replace('(單點)', '')];
+      if (!item) { card.remove(); return; }
+      const [name, boxPrice, singlePrice, emoji] = item;
+      const set = (target, n, box, one, icon) =>
+        setCard(target, single ? `${n}(單點)` : n, single ? one : box, single ? n : `${icon} ${n}`);
+      set(card, name, boxPrice, singlePrice, emoji);
+      if (name === '蒜泥醬豬腿肉片') {
+        const basil = card.cloneNode(true);
+        basil.querySelector('.qty-input').value = 0;
+        set(basil, '塔香豬腿肉片', 150, 90, '🌿');
+        card.after(basil);
+      }
+    });
+    updateTotal();
+  }
+  applyMenu2027();
+  setInterval(() => applyMenu2027(), 1000);
 
 </script>
 
